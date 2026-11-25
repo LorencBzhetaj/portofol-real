@@ -2,8 +2,8 @@
 import Arrow from './Arrow.astro';
 import { getContent, localize, ui, type Lang } from '../lib/site';
 
-interface Props { lang: Lang; sqPath?: string }
-const { lang, sqPath } = Astro.props;
+interface Props { lang: Lang; sqPath?: string; tone?: 'light' | 'dark' }
+const { lang, sqPath, tone = 'light' } = Astro.props;
 const t = ui[lang];
 const L = (p: string) => localize(p, lang);
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -13,7 +13,7 @@ const switchHref = sqPath ? localize(sqPath, otherLang) : otherLang === 'en' ? '
 const isCurrent = (href: string) => current === href || current.startsWith(href + '/');
 const servicesHub = L('/sherbimet');
 ---
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--dark': tone === 'dark' }]} data-tone={tone}>
   <div class="wrap bar">
     <a class="brand" href={L('/')} aria-label={t.brandHome}>
       <svg class="brand-mark" viewBox="-16 -16 250 243" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M0 0H32V99C32 108 39 115 48 115H138A16 16 0 0 1 138 147H48C21 147 0 126 0 99Z"/><path d="M63 53H138C182 53 218 88 218 132C218 176 182 211 138 211H48C22 211 4 191 0 165H32C35 174 40 179 49 179H138C164 179 186 158 186 132C186 106 164 85 138 85H63Z"/></g></svg>
@@ -53,6 +53,12 @@ const servicesHub = L('/sherbimet');
 </header>
 
 <script>
+  // Dark header only while the dark hero is under it.
+  const header = document.querySelector<HTMLElement>('.site-header[data-tone="dark"]');
+  const darkHero = document.querySelector('[data-dark-hero]');
+  if (header && darkHero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => header.classList.toggle('site-header--dark', e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(darkHero);
+  }
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.getElementById('site-nav');
   const subToggle = document.querySelector<HTMLButtonElement>('.sub-toggle');
@@ -188,4 +194,20 @@ const servicesHub = L('/sherbimet');
     .cta .btn { width: 100%; min-height: 54px; font-size: 1.05rem; }
   }
   :global(body.nav-open) { overflow: hidden; }
+
+  /* Dark variant over the burgundy hero; switches back to ivory once the hero has scrolled away. */
+  .site-header--dark { color: #fff0c8; }
+  .site-header--dark::before { background: #300010; backdrop-filter: none; transition: background-color 0.25s; }
+  .site-header--dark .lang, .site-header--dark .menu-toggle { background: transparent; border-color: rgb(255 240 200 / 35%); color: inherit; }
+  .site-header--dark .lang:hover { border-color: #fff0c8; }
+  .site-header--dark .cta .btn { background: #fff0c8; border-color: #fff0c8; color: #300010; }
+  .site-header--dark .cta .btn:hover { background: #ffffff; }
+  .site-header--dark :focus-visible { outline-color: #ffd27a; }
+  .site-header--dark .sub { color: var(--ink); }
+  @media (max-width: 900px) {
+    /* The open mobile menu keeps the ivory panel and dark text. */
+    .site-header--dark .nav { color: var(--ink); }
+    .site-header--dark .nav :focus-visible { outline-color: var(--focus); }
+    .site-header--dark .nav .cta .btn { background: var(--ink); border-color: var(--ink); color: var(--ivory-2); }
+  }
 </style>

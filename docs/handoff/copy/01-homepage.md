@@ -1,4 +1,4 @@
-# Faqe web të menduara për biznesin tënd.
+# Ide që dalin në dritë.
 
 URL: `/`
 

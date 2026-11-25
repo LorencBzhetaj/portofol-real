@@ -5,8 +5,8 @@
     "path": "/",
     "title": "Dizajn web dhe zgjidhje online për biznese | LB STUDIO",
     "description": "LB STUDIO ndërton faqe web, dyqane online, rezervime dhe menu QR. Shiko projektet dhe diskuto një zgjidhje për biznesin tënd në Shqipëri ose jashtë saj.",
-    "h1": "Faqe web të menduara për biznesin tënd.",
-    "intro": "Dizajnojmë dhe ndërtojmë faqe web, nga prezantimi te rezervimet online.",
+    "h1": "Ide që dalin në dritë.",
+    "intro": "Dizajn dhe zhvillim web me karakter.",
     "keywordTargets": [
       "ndertim faqe web Shqiperi",
       "dizajn web",
@@ -137,10 +137,6 @@
       }
     ],
     "heroCtas": [
-      {
-        "label": "Shiko projektet",
-        "href": "/#projekte"
-      },
       {
         "label": "Flasim për projektin",
         "href": "/kontakt"

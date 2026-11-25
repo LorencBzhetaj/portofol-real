@@ -87,10 +87,7 @@ function buildEnglish(): Content {
   Object.assign(c.home, { path: '/en', title: E.home.title, description: E.home.description, h1: E.home.h1, intro: E.home.intro });
   c.home.featuredImage.alt = E.home.alt;
   c.home.featuredImage.ogAlt = E.home.ogAlt;
-  c.home.heroCtas = [
-    { label: E.home.heroCtas[0], href: L('/#projekte') },
-    { label: E.home.heroCtas[1], href: L('/kontakt') },
-  ];
+  c.home.heroCtas = [{ label: E.home.heroCtas[0], href: L('/kontakt') }];
   c.home.sections.forEach((s: any, i: number) => {
     const t = E.home.sections[i];
     s.heading = t.heading;

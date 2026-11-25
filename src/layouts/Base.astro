@@ -8,8 +8,10 @@ interface Props {
   /** Albanian path of the page (the content package key); omitted for the 404 page. */
   sqPath?: string;
   lang?: Lang;
+  /** "dark" while the header sits over a dark hero (homepage). */
+  headerTone?: 'light' | 'dark';
 }
-const { sqPath, lang = 'sq' } = Astro.props;
+const { sqPath, lang = 'sq', headerTone = 'light' } = Astro.props;
 const t = ui[lang];
 const head = sqPath
   ? seoFor(sqPath, lang)
@@ -40,7 +42,7 @@ const head = sqPath
     {!production && (
       <div class="staging-note" role="note">{t.staging}{formEndpoint ? '.' : t.stagingNoForm}</div>
     )}
-    <Header lang={lang} sqPath={sqPath} />
+    <Header lang={lang} sqPath={sqPath} tone={headerTone} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

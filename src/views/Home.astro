@@ -8,6 +8,8 @@ import Faq from '../components/Faq.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { anchors, getContent, localize, projectBySlug, serviceBySlug, ui, type Lang } from '../lib/site';
 import { getCollection } from 'astro:content';
+// Rounded display face for the hero title only (self-hosted, latin + latin-ext subsets).
+import '@fontsource-variable/nunito';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,7 +19,10 @@ const home = getContent(lang).home;
 const [value, projectsSec, servicesSec, processSec, onlineSec, contactSec] = home.sections as any[];
 const projects = (projectsSec.projectSlugs as string[]).map((s) => projectBySlug(s, lang));
 const services = (servicesSec.serviceSlugs as string[]).map((s) => serviceBySlug(s, lang));
-const hero = home.featuredImage;
+// Hero title lines; the last line is the large one. Joined with spaces they equal home.h1.
+const heroLines = lang === 'sq' ? ['Ide që', 'dalin në', 'dritë.'] : ['Ideas that', 'come to', 'light.'];
+if (heroLines.join(' ') !== home.h1) throw new Error('Hero lines do not match home.h1');
+const lamp = { path: '/images/hero/hero-lamp.png', width: 910, height: 1728 };
 const featuredBlogSlugs = [
   'sa-kushton-nje-faqe-interneti-per-biznes',
   'instagram-apo-website-per-biznes',
@@ -33,21 +38,24 @@ const stepIcons = [
   'M3 11l18-8-8 18-2-8z', // send
 ];
 ---
-<Base sqPath="/" lang={lang}>
-  <section class="hero">
-    <!-- DOM order = mobile order (title, intro, image, CTAs); desktop moves the CTAs above the image. -->
-    <div class="wrap hero-inner">
-      <span class="eyebrow hero-eyebrow">{t.eyebrowHero}</span>
-      <h1>{home.h1}</h1>
-      <p class="lede">{home.intro}</p>
-      <div class="hero-media">
-        <Picture src={hero.path} alt={hero.alt} width={hero.width} height={hero.height} sizes="(max-width: 1240px) 96vw, 1200px" priority />
+<Base sqPath="/" lang={lang} headerTone="dark">
+  <section class="hero" data-dark-hero>
+    <!-- Lamp, beam and title share one container (.stage) sized in container units, so they stay aligned at every width. -->
+    <div class="stage">
+      <span class="beam" aria-hidden="true"></span>
+      <div class="hero-copy">
+        <h1 class:list={['hero-title', 'hero-title--' + lang]}>
+          {heroLines.map((line, i) => (<><span class:list={['line', { 'line--big': i === heroLines.length - 1 }]}>{line}</span>{i < heroLines.length - 1 && ' '}</>))}
+        </h1>
+        <p class="hero-lede">{home.intro}</p>
+        <a class="hero-cta" href={home.heroCtas[0].href}>{home.heroCtas[0].label}</a>
       </div>
-      <div class="btn-row hero-ctas">
-        <a class="btn" href={home.heroCtas[0].href}>{home.heroCtas[0].label} <Arrow /></a>
-        <a class="btn btn--ghost" href={home.heroCtas[1].href}>{home.heroCtas[1].label}</a>
+      <div class="lamp" aria-hidden="true">
+        <Picture src={lamp.path} alt="" width={lamp.width} height={lamp.height} sizes="(max-width: 680px) 56vw, 600px" priority />
       </div>
+      <span class="spill" aria-hidden="true"></span>
     </div>
+    <div class="surface" aria-hidden="true"></div>
   </section>
 
   <section class="section value" aria-labelledby="vlera">
@@ -190,45 +198,120 @@ const stepIcons = [
 
 <style>
   /*
-   * Hero must fit 1366×768 and 1440×900 without scroll.
-   * Available height = 100svh - header (~76px).
-   * Order: eyebrow → h1 → lede → image → CTAs (same on mobile).
+   * Lamp hero. All geometry inside .stage is in cqi (1% of the stage width), measured from the
+   * mobile reference (910 px wide): the lamp, the beam origin and the title keep their relation
+   * at every size. The stage is full width on phones and limited by the viewport height on
+   * larger screens so the whole composition stays visible.
    */
   .hero {
-    padding-top: clamp(16px, 2.5svh, 40px);
-    padding-bottom: clamp(12px, 2svh, 28px);
-  }
-  .hero-inner {
+    --burgundy: #300010;
+    --cream: #fff0c8;
+    --chrome: 106px; /* staging note + header */
+    position: relative;
     display: flex;
     flex-direction: column;
+    min-height: calc(100svh - var(--chrome));
+    overflow: clip;
+    background:
+      radial-gradient(60% 45% at 70% 35%, rgb(90 12 28 / 55%), transparent 70%),
+      var(--burgundy);
+    color: var(--cream);
+  }
+  .stage {
+    container-type: inline-size;
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1080px, calc((100svh - var(--chrome) - 48px) / 1.12));
+    margin: clamp(16px, 5svh, 64px) auto 0;
+  }
+  /* min-height lives on a child: cqi on the container itself would resolve against the viewport. */
+  .hero-copy { position: relative; z-index: 2; min-height: 100cqi; padding: 2.4cqi 0 0 max(20px, 6.6cqi); }
+  .hero-title {
+    margin: 0;
+    font-family: 'Nunito Variable', 'Nunito', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    color: var(--cream);
+    text-wrap: initial;
+  }
+  .line { display: block; font-size: 14cqi; line-height: 0.8; }
+  /* English small lines are longer; keep them clear of the shade. */
+  .hero-title--en .line:not(.line--big) { font-size: 11.4cqi; }
+  .line--big { font-size: 33cqi; line-height: 0.92; margin: 1.6cqi 0 0 -1.2cqi; letter-spacing: -0.045em; }
+  .hero-lede {
+    max-width: 50cqi;
+    margin: 6.5cqi 0 0;
+    font-family: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: clamp(17px, 4.8cqi, 30px);
+    line-height: 1.22;
+    color: var(--cream);
+  }
+  .hero-cta {
+    display: inline-flex;
     align-items: center;
-    text-align: center;
+    justify-content: center;
+    min-width: min(52cqi, 100%);
+    max-width: 100%;
+    white-space: nowrap;
+    min-height: max(48px, 10.4cqi);
+    margin-top: 6cqi;
+    padding: 0 5cqi;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--burgundy);
+    font-family: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(16px, 3.7cqi, 24px);
+    text-decoration: none;
+    transition: background-color 0.18s;
   }
-  .hero-inner h1 {
-    max-width: 18ch;
-    font-size: clamp(1.9rem, min(5vw, 7.5svh), 3.75rem);
-  }
-  .hero-inner .lede { margin-top: clamp(8px, 1.2svh, 16px); }
-  /* Image sits between lede and CTAs on all viewports */
-  .hero-media {
-    order: 3;
-    width: 100%;
-    margin-top: clamp(12px, 2svh, 28px);
-    max-height: clamp(180px, calc(100svh - 440px), 400px);
-    overflow: hidden;
-  }
-  .hero-ctas { order: 4; justify-content: center; margin-top: clamp(12px, 1.8svh, 22px); }
-  /* Feather composition edges into ivory background */
-  .hero-media :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center top;
-    --fade: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-    -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  /* Lede and button stay above the lamp layer, so the lamp can never cover them. */
+  .hero-lede, .hero-cta { position: relative; z-index: 4; }
+  .hero-cta:hover { background: #ffffff; }
+  .hero-cta:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; }
+
+  /* Decorative lamp, above the title so the shade just overlaps the end of the second line. */
+  .lamp { position: absolute; z-index: 3; top: 0; left: 46.7cqi; width: 54.5cqi; pointer-events: none; }
+  .lamp :global(img) { width: 100%; height: auto; }
+
+  /* Light: starts under the shade (≈77cqi, 26cqi) and falls down-left over the last line. */
+  .beam {
+    position: absolute; z-index: 1; left: 0; top: 20cqi; width: 85cqi; height: 88cqi;
+    pointer-events: none;
+    background:
+      radial-gradient(42% 36% at 70% 30%, rgb(255 178 82 / 58%), transparent 78%),
+      radial-gradient(85% 75% at 90.5% 7%, rgb(255 204 120 / 80%) 0%, rgb(246 146 56 / 46%) 30%, rgb(196 78 30 / 18%) 55%, transparent 76%);
+    --cone: conic-gradient(from 0deg at 90.5% 7%, transparent 0deg 160deg, rgb(0 0 0 / 55%) 180deg, #000 205deg 248deg, rgb(0 0 0 / 40%) 266deg, transparent 284deg);
+    /* Cone intersected with edge fades, so the box itself never shows a straight edge. */
+    --edges: linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent), linear-gradient(to right, transparent, #000 14%);
+    -webkit-mask-image: var(--cone), var(--edges); mask-image: var(--cone), var(--edges);
     -webkit-mask-composite: source-in; mask-composite: intersect;
+    animation: hero-light 800ms ease-out 150ms both;
+  }
+  /* Warm reflection where the beam reaches the surface. */
+  .spill {
+    position: absolute; z-index: 1; left: 8cqi; top: 94cqi; width: 90cqi; height: 16cqi;
+    pointer-events: none;
+    background: radial-gradient(50% 55% at 62% 40%, rgb(255 150 60 / 26%), transparent 75%);
+    animation: hero-light 800ms ease-out 150ms both;
+  }
+  @keyframes hero-light { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Plain dark surface (no wood texture available in the project). */
+  .surface {
+    flex: 1;
+    min-height: clamp(48px, 9svh, 120px);
+    margin-top: -2px;
+    background: linear-gradient(#1e0609, #120306 60%, #0d0205);
+    box-shadow: inset 0 1px 0 rgb(255 200 140 / 6%);
   }
 
+  @media (max-width: 680px) {
+    .hero { --chrome: 120px; }
+    /* Space above adapts to the screen height instead of copying the reference's large gap. */
+    .stage { width: 100%; margin-top: clamp(12px, calc((100svh - var(--chrome) - 118vw) / 2), 13svh); }
+  }
   .value-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
   .value-items { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .value-items li { padding: 24px; box-shadow: none; }
@@ -261,19 +344,6 @@ const stepIcons = [
   @media (max-width: 1020px) {
     .value-grid, .online-box, .contact-box { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
-  }
-  /* Mobile hero: title → intro → centred image → stacked CTAs. */
-  @media (max-height: 820px) and (min-width: 681px) {
-    .hero-eyebrow { display: none; }
-  }
-  @media (max-width: 680px) {
-    .hero { padding-top: 24px; padding-bottom: 20px; }
-    .hero-eyebrow { display: none; }
-    .hero-inner h1 { font-size: clamp(2rem, 9.6vw, 2.75rem); max-width: 100%; overflow-wrap: anywhere; }
-    .hero-inner .lede { margin-top: 12px; }
-    .hero-media { max-height: 52vw; margin-top: 20px; }
-    .hero-ctas { width: 100%; flex-direction: column; gap: 12px; margin-top: 20px; }
-    .hero-ctas .btn { width: 100%; min-height: 52px; }
   }
   @media (max-width: 600px) {
     .value-items { grid-template-columns: 1fr; }

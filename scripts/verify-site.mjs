@@ -15,12 +15,13 @@ const routes = [...sqRoutes.map((r) => ({ ...r, lang: 'sq' })), ...sqRoutes.map(
 const production = process.env.PRODUCTION === 'true';
 const siteUrl = process.env.SITE_URL || null;
 
-const fileFor = (p) => path.join(dist, p === '/' ? 'index.html' : p.slice(1) + '.html');
+// Works with build.format 'file' (page.html) and 'directory' (page/index.html).
+const fileFor = (p) => { if (p === '/') return path.join(dist, 'index.html'); const asFile = path.join(dist, p.slice(1) + '.html'); return fs.existsSync(asFile) ? asFile : path.join(dist, p.slice(1), 'index.html'); };
 const exists = (urlPath) => {
   const clean = decodeURI(urlPath.split(/[?#]/)[0]);
   if (clean === '/' || clean === '') return fs.existsSync(path.join(dist, 'index.html'));
   const p = path.join(dist, clean.slice(1));
-  return fs.existsSync(p) && fs.statSync(p).isFile() || fs.existsSync(p + '.html');
+  return (fs.existsSync(p) && fs.statSync(p).isFile()) || fs.existsSync(p + '.html') || fs.existsSync(path.join(p, 'index.html'));
 };
 const textOf = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
