@@ -2,7 +2,7 @@
 
 URL: `/projektet/baby-gifts-albania`
 
-Meta title: Baby Gifts Albania | Projekt LB STUDIO
+Baby Gifts Albania — Website dhuratash të punuara me dorë | LB STUDIO
 
 Meta description: Website i Baby Gifts Albania me katalog dhuratash të personalizuara për bebe, çmime dhe porosi përmes WhatsApp. Shiko prezantimin në portofolin e LB STUDIO.
 

@@ -2,7 +2,7 @@
 
 URL: `/projektet/aleks-bzhetaj`
 
-Meta title: Av. Aleks Bzhetaj | Projekt LB STUDIO
+Av. Aleks Bzhetaj — Website zyrë avokatie | LB STUDIO
 
 Meta description: Website për shërbimet ligjore të Av. Aleks Bzhetaj, me faqe shërbimesh dhe kontakt për konsultime. Projekt në portofolin e LB STUDIO.
 

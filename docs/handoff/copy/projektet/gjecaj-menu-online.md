@@ -2,7 +2,7 @@
 
 URL: `/projektet/gjecaj-menu-online`
 
-Meta title: Gjeçaj — Menu online | Projekt LB STUDIO
+Gjeçaj — Menu online digjitale për restorant | LB STUDIO
 
 Meta description: Menuja online Gjeçaj me kategori, foto, përshkrime dhe çmime, në shqip dhe anglisht. Shiko pamjet për desktop dhe telefon të projektit.
 

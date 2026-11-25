@@ -2,7 +2,7 @@
 
 URL: `/projektet/gjecaj-guesthouse-restaurant`
 
-Meta title: Gjeçaj — Guesthouse & Restaurant | Projekt LB STUDIO
+Gjeçaj — Website bujtine dhe restoranti në Theth | LB STUDIO
 
 Meta description: Website i Gjeçaj në Theth me prezantimin e bujtinës dhe restorantit. Shiko pamjet dhe organizimin e përmbajtjes në portofolin e LB STUDIO.
 

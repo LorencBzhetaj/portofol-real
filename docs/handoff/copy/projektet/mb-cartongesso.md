@@ -2,7 +2,7 @@
 
 URL: `/projektet/mb-cartongesso`
 
-Meta title: M.B Cartongesso | Projekt LB STUDIO
+M.B Cartongesso — Website artizanat dhe ndriçim interier | LB STUDIO
 
 Meta description: Website i M.B Cartongesso me shërbime në kartongesso, ndriçim LED dhe galeri punimesh. Shiko pamjet e projektit në portofolin e LB STUDIO.
 

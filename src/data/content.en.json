@@ -723,7 +723,7 @@
   },
   "projects": {
     "thethi-guide": {
-      "title": "Thethi Guide | LB STUDIO project",
+      "title": "Thethi Guide — Tourism website with map and AI | LB STUDIO",
       "description": "The Thethi Guide presentation: destinations, an interactive map and an AI assistant for the Albanian Alps. See the project’s structure and screens.",
       "intro": "A website that organises information about destinations and travel in the Albanian Alps.",
       "context": "Visitors look for places to explore and information that helps them plan their trip. The content connects destinations, experiences and places on the map.",
@@ -738,7 +738,7 @@
       "alt": "Thethi Guide screens with destinations, a map and an AI assistant."
     },
     "gjecaj-guesthouse-restaurant": {
-      "title": "Gjeçaj — Guesthouse & Restaurant | LB STUDIO project",
+      "title": "Gjeçaj — Guesthouse and restaurant website in Theth | LB STUDIO",
       "description": "The Gjeçaj website in Theth, presenting the guesthouse and the restaurant. See the screens and content organisation in the LB STUDIO portfolio.",
       "intro": "A website presenting the stay and the cuisine in Theth.",
       "context": "The guesthouse and the restaurant have related offers, but visitors may look for information about one or the other. Navigation must separate them while keeping a shared identity.",
@@ -752,7 +752,7 @@
     },
     "gjecaj-rezervime": {
       "name": "Gjeçaj — Booking system",
-      "title": "Gjeçaj — Booking system | LB STUDIO project",
+      "title": "Gjeçaj — Online booking system with dashboard | LB STUDIO",
       "description": "The Gjeçaj booking system with date, time, party size and area selection. See the web application presentation in the LB STUDIO portfolio.",
       "intro": "From choosing the date and time to managing the booking.",
       "context": "A booking connects the customer’s request with the times, seats and status that staff need to follow. The experience must be clear on both sides.",
@@ -765,7 +765,7 @@
       "alt": "The public Gjeçaj form with date, time, area and party size selection."
     },
     "baby-gifts-albania": {
-      "title": "Baby Gifts Albania | LB STUDIO project",
+      "title": "Baby Gifts Albania — Handmade gifts website | LB STUDIO",
       "description": "The Baby Gifts Albania website with a catalogue of personalised baby gifts, prices and ordering via WhatsApp. See the presentation in the LB STUDIO portfolio.",
       "intro": "A presentation of handmade, personalised baby gifts.",
       "context": "Product photos and information about personalisation are a central part of the offer. Visitors need to understand what is presented and how to ask for information.",
@@ -778,7 +778,7 @@
       "alt": "Baby Gifts Albania view with gift baskets and boxes."
     },
     "aleks-bzhetaj": {
-      "title": "Av. Aleks Bzhetaj | LB STUDIO project",
+      "title": "Av. Aleks Bzhetaj — Law office website | LB STUDIO",
       "description": "A website for the legal services of Av. Aleks Bzhetaj, with service pages and contact for consultations. A project in the LB STUDIO portfolio.",
       "intro": "A website that organises legal services and the path to a consultation.",
       "context": "Visitors need to understand which matters the office handles and where to find information about the service they need.",
@@ -790,7 +790,7 @@
       "alt": "The homepage and a service page of the Av. Aleks Bzhetaj website."
     },
     "mb-cartongesso": {
-      "title": "M.B Cartongesso | LB STUDIO project",
+      "title": "M.B Cartongesso — Craft and interior lighting website | LB STUDIO",
       "description": "The M.B Cartongesso website with plasterboard services, LED lighting and a gallery of work. See the project screens in the LB STUDIO portfolio.",
       "intro": "A presentation of plasterboard and LED lighting services and work.",
       "context": "Photos of completed work help visitors understand the kinds of solutions the business offers. Services and the gallery need to connect with the quote request.",
@@ -804,7 +804,7 @@
     },
     "gjecaj-menu-online": {
       "name": "Gjeçaj — Online menu",
-      "title": "Gjeçaj — Online menu | LB STUDIO project",
+      "title": "Gjeçaj — Digital online menu for a restaurant | LB STUDIO",
       "description": "The Gjeçaj online menu with categories, photos, descriptions and prices, in Albanian and English. See the project’s desktop and mobile views.",
       "intro": "Dishes, descriptions and prices in a menu designed for mobile.",
       "context": "Customers need to find dishes and the related information while moving easily between categories. For a restaurant with foreign visitors, a language choice is also necessary.",

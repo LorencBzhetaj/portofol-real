@@ -2,7 +2,7 @@
 
 URL: `/projektet/gjecaj-rezervime`
 
-Meta title: Gjeçaj — Sistemi i rezervimeve | Projekt LB STUDIO
+Gjeçaj — Sistem rezervimesh online me dashboard | LB STUDIO
 
 Meta description: Sistemi i rezervimeve Gjeçaj me zgjedhje date, orari, numri vizitorësh dhe zone. Shiko prezantimin e aplikacionit web në portofolin e LB STUDIO.
 

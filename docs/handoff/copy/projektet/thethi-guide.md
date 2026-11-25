@@ -2,7 +2,7 @@
 
 URL: `/projektet/thethi-guide`
 
-Meta title: Thethi Guide | Projekt LB STUDIO
+Thethi Guide — Website turistik me hartë dhe AI | LB STUDIO
 
 Meta description: Prezantimi i Thethi Guide: destinacione, hartë interaktive dhe asistent AI për Alpet Shqiptare. Shiko strukturën dhe pamjet e projektit.
 
