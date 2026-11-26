@@ -3,14 +3,32 @@ import Picture from './Picture.astro';
 import Arrow from './Arrow.astro';
 import { projectPanel, ui, type Lang, type Project } from '../lib/site';
 
-interface Props { project: Project; lang: Lang; headingLevel?: 'h2' | 'h3'; sizes?: string }
-const { project: p, lang, headingLevel = 'h3', sizes = '(max-width: 680px) 92vw, (max-width: 1020px) 46vw, 380px' } = Astro.props;
+interface Props {
+  project: Project;
+  lang: Lang;
+  headingLevel?: 'h2' | 'h3';
+  sizes?: string;
+  /** "wide": image and text side by side (featured project on the homepage). */
+  layout?: 'stack' | 'wide';
+}
+const { project: p, lang, headingLevel = 'h3', layout = 'stack' } = Astro.props;
+const sizes = Astro.props.sizes ?? (layout === 'wide' ? '(max-width: 900px) 92vw, 700px' : '(max-width: 680px) 92vw, (max-width: 1020px) 46vw, 380px');
 const H = headingLevel;
 const img = p.featuredImage;
 const panel = projectPanel(p.slug, lang);
 const t = ui[lang];
+// Soft tint per project, taken from each project's own palette; only the text panel is tinted, the composition stays untouched.
+const tints: Record<string, string> = {
+  'thethi-guide': '#e7eee5',
+  'gjecaj-guesthouse-restaurant': '#f2e8d6',
+  'gjecaj-rezervime': '#f0eadf',
+  'baby-gifts-albania': '#f5e6e4',
+  'aleks-bzhetaj': '#e4e7ee',
+  'mb-cartongesso': '#eee8df',
+  'gjecaj-menu-online': '#f2ead8',
+};
 ---
-<article class="card project-card">
+<article class:list={['card', 'project-card', 'project-card--' + layout]} style={`--tint: ${tints[p.slug] ?? 'var(--ivory-2)'}`}>
   <!-- Composition without text panel: shown whole (width 100%, height auto), never cropped. -->
   <div class="media">
     <Picture src={img.path} alt={img.alt} width={img.width} height={img.height} sizes={sizes} />
@@ -27,19 +45,42 @@ const t = ui[lang];
   </div>
 </article>
 <style>
-  .project-card { display: flex; flex-direction: column; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
-  .project-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgb(17 17 17 / 5%), 0 22px 40px -22px rgb(17 17 17 / 30%); }
+  .project-card { display: flex; flex-direction: column; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+  /* Warm "lamp" glow on hover. */
+  .project-card::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(70% 55% at 78% 0%, rgb(255 170 80 / 22%), transparent 70%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+  .project-card:hover::after { opacity: 1; }
   .media { background: var(--ivory-2); }
   .media :global(img) { width: 100%; height: auto; }
-  .body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 6px 22px 22px; flex: 1; }
-  .category { margin: 0; color: var(--accent); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-  .title { font-size: 1.4rem; }
+  .body {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 22px 22px; flex: 1;
+    background: linear-gradient(var(--tint), var(--ivory-2) 85%);
+    border-top: 1px solid rgb(48 0 16 / 6%);
+  }
+  .category { margin: 0; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+  .title { font-size: 1.45rem; }
   .summary { margin: 0; color: var(--muted); font-size: 0.97rem; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 12px; }
+  .tags .tag { background: rgb(255 255 255 / 55%); }
   .link { margin-top: auto; }
   /* The whole card is clickable through its single link. */
   .link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .link:focus-visible { outline: none; }
   .project-card:has(.link:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Wide (featured): image left, text right. */
+  @media (min-width: 901px) {
+    .project-card--wide { display: grid; grid-template-columns: 1.55fr 1fr; align-items: stretch; }
+    .project-card--wide .media { display: flex; align-items: center; }
+    .project-card--wide .body { justify-content: center; padding: 36px 40px; border-top: 0; border-left: 1px solid rgb(48 0 16 / 6%); background: linear-gradient(120deg, var(--tint), var(--ivory-2)); }
+    .project-card--wide .title { font-size: clamp(1.9rem, 2.8vw, 2.6rem); }
+    .project-card--wide .summary { font-size: 1.05rem; max-width: 34ch; }
+    .project-card--wide .link { margin-top: 8px; }
+  }
   @media (prefers-reduced-motion: reduce) { .project-card:hover { transform: none; } }
 </style>

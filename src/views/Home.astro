@@ -8,8 +8,6 @@ import Faq from '../components/Faq.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { anchors, getContent, localize, projectBySlug, serviceBySlug, ui, type Lang } from '../lib/site';
 import { getCollection } from 'astro:content';
-// Rounded display face for the hero title only (self-hosted, latin + latin-ext subsets).
-import '@fontsource-variable/nunito';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,6 +17,7 @@ const home = getContent(lang).home;
 const [value, projectsSec, servicesSec, processSec, onlineSec, contactSec] = home.sections as any[];
 const projects = (projectsSec.projectSlugs as string[]).map((s) => projectBySlug(s, lang));
 const services = (servicesSec.serviceSlugs as string[]).map((s) => serviceBySlug(s, lang));
+const allServices = getContent(lang).services;
 // Hero title lines; the last line is the large one. Joined with spaces they equal home.h1.
 const heroLines = lang === 'sq' ? ['Ide që', 'dalin në', 'dritë.'] : ['Ideas that', 'come to', 'light.'];
 if (heroLines.join(' ') !== home.h1) throw new Error('Hero lines do not match home.h1');
@@ -60,13 +59,13 @@ const stepIcons = [
 
   <section class="section value" aria-labelledby="vlera">
     <div class="wrap value-grid">
-      <div>
-        <h2 id="vlera">{value.heading}</h2>
+      <div data-reveal>
+        <h2 id="vlera" class="display-h2">{value.heading}</h2>
         <p class="lede">{value.body}</p>
       </div>
       <ul class="value-items">
         {value.items.map(([title, d]: [string, string], i: number) => (
-          <li class="card">
+          <li class="card" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
             <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3>{title}</h3>
             <p>{d}</p>
@@ -78,13 +77,18 @@ const stepIcons = [
 
   <section id={a.projects} class="section projects" aria-labelledby="projekte-title">
     <div class="wrap">
-      <header class="sec-head center">
+      <header class="sec-head center" data-reveal>
         <span class="eyebrow">{t.eyebrowProjects}</span>
-        <h2 id="projekte-title">{projectsSec.heading}</h2>
+        <h2 id="projekte-title" class="display-h2">{projectsSec.heading}</h2>
         <p class="lede">{projectsSec.body}</p>
       </header>
-      <div class="grid-3">
-        {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+      <!-- Editorial layout: the first project wide, the other two side by side. -->
+      <div class="projects-layout">
+        {projects.map((p, i) => (
+          <div class:list={['proj-slot', { 'proj-slot--wide': i === 0 }]} data-reveal style={`--reveal-delay: ${i * 110}ms`}>
+            <ProjectCard project={p} lang={lang} layout={i === 0 ? 'wide' : 'stack'} sizes={i === 0 ? undefined : '(max-width: 680px) 92vw, 580px'} />
+          </div>
+        ))}
       </div>
       <div class="btn-row more-row">
         <a class="btn" href={projectsSec.cta.href}>{projectsSec.cta.label} <Arrow /></a>
@@ -92,15 +96,28 @@ const stepIcons = [
     </div>
   </section>
 
+  <!-- Decorative band with the service names; moves with scrolling only (no autoplay). -->
+  <div class="band" aria-hidden="true">
+    <div class="band-track" data-band>
+      {[0, 1].map(() => (
+        <span class="band-set">
+          {allServices.map((s) => (<><span class="band-item">{s.name}</span><span class="band-dot"></span></>))}
+        </span>
+      ))}
+    </div>
+  </div>
+
   <section class="section services" aria-labelledby="sherbime-title">
     <div class="wrap">
-      <header class="sec-head center">
+      <header class="sec-head center" data-reveal>
         <span class="eyebrow">{t.eyebrowServices}</span>
-        <h2 id="sherbime-title">{servicesSec.heading}</h2>
+        <h2 id="sherbime-title" class="display-h2">{servicesSec.heading}</h2>
         <p class="lede">{servicesSec.body}</p>
       </header>
       <div class="grid-3">
-        {services.map((s) => <ServiceCard service={s} lang={lang} />)}
+        {services.map((s, i) => (
+          <div class="svc-slot" data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms`}><ServiceCard service={s} lang={lang} /></div>
+        ))}
       </div>
       <div class="btn-row more-row">
         <a class="btn btn--ghost" href={servicesSec.cta.href}>{servicesSec.cta.label} <Arrow /></a>
@@ -109,14 +126,17 @@ const stepIcons = [
   </section>
 
   <section id={a.how} class="section process" aria-labelledby="si-punojme-title">
+    <span class="process-glow" aria-hidden="true"></span>
     <div class="wrap">
-      <header class="sec-head center">
+      <header class="sec-head center" data-reveal>
         <span class="eyebrow">{t.howWeWork}</span>
-        <h2 id="si-punojme-title">{processSec.heading}</h2>
+        <h2 id="si-punojme-title" class="display-h2">{processSec.heading}</h2>
       </header>
-      <ol class="steps">
+      <!-- Steps light up one after another when the list comes into view. -->
+      <ol class="steps" data-reveal data-steps>
         {processSec.items.map(([title, d]: [string, string], i: number) => (
-          <li>
+          <li style={`--i: ${i}`}>
+            <span class="step-track" aria-hidden="true"><span class="step-fill"></span></span>
             <div class="step-top" aria-hidden="true">
               <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
               <span class="step-icon">
@@ -132,7 +152,7 @@ const stepIcons = [
   </section>
 
   <section class="section--tight online" aria-labelledby="online-title">
-    <div class="wrap online-box card">
+    <div class="wrap online-box card" data-reveal>
       <div>
         <span class="eyebrow">{t.online}</span>
         <h2 id="online-title">{onlineSec.heading}</h2>
@@ -149,7 +169,7 @@ const stepIcons = [
   {featuredPosts.length > 0 && (
     <section class="section blog-home" aria-labelledby="blog-home-title">
       <div class="wrap">
-        <header class="sec-head center">
+        <header class="sec-head center" data-reveal>
           <span class="eyebrow">Blog</span>
           <h2 id="blog-home-title">Burime dhe këshilla</h2>
           <p class="lede">Pyetje të zakonshme dhe orientim praktik për praninë online të biznesit.</p>
@@ -184,17 +204,39 @@ const stepIcons = [
   </section>
 
   <section id={a.contact} class="section--tight contact" aria-labelledby="kontakt-title">
-    <div class="wrap contact-box">
+    <div class="wrap contact-box" data-reveal>
       <div class="contact-copy">
+        <!-- Same lamp motif as the hero, smaller: the page opens and closes with the light. -->
+        <span class="contact-beam" aria-hidden="true"></span>
+        <div class="contact-lamp" aria-hidden="true">
+          <Picture src={lamp.path} alt="" width={lamp.width} height={lamp.height} sizes="120px" />
+        </div>
         <span class="eyebrow">{t.eyebrowContact}</span>
-        <h2 id="kontakt-title">{contactSec.heading}</h2>
+        <h2 id="kontakt-title" class="display-h2">{contactSec.heading}</h2>
         <p>{contactSec.body}</p>
-        <a class="btn btn--light" href={localize('/kontakt', lang)}>{t.contactPage} <Arrow /></a>
+        <a class="btn btn--cream" href={localize('/kontakt', lang)}>{t.contactPage} <Arrow /></a>
       </div>
       <ContactForm id="kerkese-home" tone="dark" lang={lang} />
     </div>
   </section>
 </Base>
+
+<script>
+  // Service-name band moves with scrolling only (no autoplay); static under reduced motion.
+  const track = document.querySelector<HTMLElement>('[data-band]');
+  if (track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      const r = track.getBoundingClientRect();
+      const half = track.scrollWidth / 2;
+      const offset = ((innerHeight - r.top) * 0.35) % half;
+      track.style.transform = `translate3d(${-Math.max(0, offset)}px, 0, 0)`;
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+</script>
 
 <style>
   /*
@@ -312,42 +354,98 @@ const stepIcons = [
     /* Space above adapts to the screen height instead of copying the reference's large gap. */
     .stage { width: 100%; margin-top: clamp(12px, calc((100svh - var(--chrome) - 118vw) / 2), 13svh); }
   }
+  /* Section headings carry the hero's display style. */
+  .display-h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -0.04em; line-height: 0.98; }
+
   .value-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
   .value-items { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .value-items li { padding: 24px; box-shadow: none; }
-  .value-items h3 { margin: 12px 0 8px; }
+  .value-items li { padding: 26px; box-shadow: none; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+  .value-items li:hover { transform: translateY(-3px); box-shadow: var(--glow); border-color: #f0c9a8; }
+  .value-items h3 { margin: 14px 0 8px; }
   .value-items p { margin: 0; color: var(--muted); font-size: 0.97rem; }
-  .num { font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+  .num {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--burgundy); color: var(--lamp-light);
+    font-family: var(--font-display); font-size: 0.95rem; font-weight: 900; letter-spacing: 0;
+  }
 
   .sec-head { margin-bottom: clamp(32px, 5vw, 52px); }
   .more-row { justify-content: center; margin-top: 40px; }
 
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .step-top { display: flex; align-items: center; gap: 14px; }
-  .step-num { color: var(--accent); font-size: 1.6rem; font-weight: 500; line-height: 1; }
-  .step-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--ivory-2); }
-  .step-icon svg { width: 20px; height: 20px; }
-  .steps h3 { margin: 16px 0 6px; }
-  .steps p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  /* Projects: one wide featured card, two below. */
+  .projects-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .proj-slot { display: flex; }
+  .proj-slot > :global(*) { flex: 1; }
+  .proj-slot--wide { grid-column: 1 / -1; }
+  @media (max-width: 680px) { .projects-layout { grid-template-columns: 1fr; } }
 
-  .online-box { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; padding: clamp(28px, 5vw, 56px); align-items: center; }
+  /* Service-name band (burgundy, scroll-linked). */
+  .band { overflow: hidden; background: var(--burgundy); color: var(--cream); padding: clamp(16px, 2.4vw, 26px) 0; border-block: 1px solid rgb(255 240 200 / 8%); }
+  .band-track { display: flex; width: max-content; will-change: transform; }
+  .band-set { display: flex; align-items: center; }
+  .band-item { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.4rem, 3.2vw, 2.4rem); letter-spacing: -0.03em; white-space: nowrap; padding: 0 clamp(14px, 2vw, 26px); }
+  .band-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 14px 3px rgb(255 138 61 / 45%); flex: none; }
+
+  /* Process on burgundy, with a light that fills step by step. */
+  .process { position: relative; overflow: clip; background: var(--burgundy); color: var(--cream); }
+  .process-glow { position: absolute; inset: -20% 30% auto auto; width: 60%; height: 80%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 150 60 / 16%), transparent); }
+  .process .eyebrow { color: var(--lamp-light); }
+  .process h2 { color: var(--cream); }
+  .steps { position: relative; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .steps li { position: relative; padding-top: 26px; }
+  .step-track { position: absolute; left: 0; right: -28px; top: 0; height: 2px; background: rgb(255 240 200 / 14%); border-radius: 2px; overflow: hidden; }
+  .steps li:last-child .step-track { right: 0; }
+  .step-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--lamp), var(--lamp-light)); box-shadow: 0 0 12px rgb(255 138 61 / 70%); transform-origin: left; }
+  .step-top { display: flex; align-items: center; gap: 14px; }
+  .step-num { font-family: var(--font-display); color: var(--lamp-light); font-size: 2rem; font-weight: 900; line-height: 1; text-shadow: 0 0 18px rgb(255 138 61 / 35%); }
+  .step-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 240 200 / 22%); color: var(--cream); }
+  .step-icon svg { width: 20px; height: 20px; }
+  .steps h3 { margin: 16px 0 6px; color: var(--cream); }
+  .steps p { margin: 0; color: var(--cream-dim); font-size: 0.97rem; }
+  /* Unlit start state only when the reveal script runs and motion is allowed; otherwise fully lit. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.reveal-on) .steps[data-steps] { opacity: 1; transform: none; }
+    :global(.reveal-on) .steps .step-fill { transform: scaleX(0); transition: transform 0.7s ease-out calc(var(--i) * 260ms); }
+    :global(.reveal-on) .steps .step-num, :global(.reveal-on) .steps .step-icon { opacity: 0.35; transition: opacity 0.5s ease-out calc(var(--i) * 260ms + 200ms); }
+    :global(.reveal-on) .steps.is-visible .step-fill { transform: none; }
+    :global(.reveal-on) .steps.is-visible .step-num, :global(.reveal-on) .steps.is-visible .step-icon { opacity: 1; }
+  }
+  .process :focus-visible { outline-color: #ffd27a; }
+
+  .online-box { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; padding: clamp(28px, 5vw, 56px); align-items: center; background: radial-gradient(80% 120% at 100% 0%, #f6e2cc, var(--ivory-2) 60%); }
   .online-box .lede { margin-top: 0; }
   .markets { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 0; }
 
   .narrow-faq { max-width: 860px; }
 
-  .contact-box { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); padding: clamp(28px, 5vw, 64px); border-radius: 28px; background: var(--ink); color: var(--ivory-2); align-items: center; }
-  .contact-copy .eyebrow { color: #e0a56f; }
-  .contact-copy h2 { color: var(--ivory-2); }
-  .contact-copy p { color: #d8d2c7; margin: 16px 0 24px; max-width: 46ch; }
+  /* Contact: burgundy box closing with the lamp motif. */
+  .contact-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); padding: clamp(28px, 5vw, 64px); border-radius: 28px; background: var(--burgundy); color: var(--cream); align-items: center; }
+  .contact-copy { position: relative; padding-top: clamp(96px, 12vw, 150px); }
+  .contact-lamp { position: absolute; z-index: 2; top: -8px; right: clamp(0px, 4vw, 40px); width: clamp(64px, 9vw, 112px); pointer-events: none; }
+  .contact-lamp :global(img) { width: 100%; height: auto; }
+  .contact-beam {
+    position: absolute; z-index: 0; top: clamp(20px, 3vw, 40px); right: clamp(10px, 5vw, 56px); width: min(100%, 460px); height: 420px; pointer-events: none;
+    background: radial-gradient(80% 75% at 86% 8%, rgb(255 196 104 / 52%), rgb(244 140 52 / 24%) 40%, transparent 74%);
+    --cone: conic-gradient(from 0deg at 86% 8%, transparent 0deg 168deg, #000 196deg 236deg, transparent 262deg);
+    -webkit-mask-image: var(--cone); mask-image: var(--cone);
+  }
+  .contact-copy > :not(.contact-beam):not(.contact-lamp) { position: relative; z-index: 1; }
+  .contact-copy .eyebrow { color: var(--lamp-light); }
+  .contact-copy h2 { color: var(--cream); max-width: 12ch; }
+  .contact-copy p { color: var(--cream-dim); margin: 16px 0 24px; max-width: 46ch; }
+  .btn--cream { background: var(--cream); border-color: var(--cream); color: var(--burgundy); }
+  .btn--cream:hover { background: #ffffff; border-color: #ffffff; color: var(--burgundy); }
+  .contact-box :focus-visible { outline-color: #ffd27a; }
 
   @media (max-width: 1020px) {
     .value-grid, .online-box, .contact-box { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .steps li:nth-child(2n) .step-track { right: 0; }
   }
   @media (max-width: 600px) {
     .value-items { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .steps { grid-template-columns: 1fr; gap: 32px; }
+    .step-track { right: 0; }
     .contact-box { border-radius: 22px; }
   }
 

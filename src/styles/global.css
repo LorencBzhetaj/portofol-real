@@ -1,5 +1,7 @@
 /* Cabinet Grotesk from Fontshare — free, self-hostable later */
 @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,500,400&display=swap');
+/* Rounded display face (hero identity) for headings site-wide; self-hosted. */
+@import '@fontsource-variable/nunito';
 
 :root {
   --ivory: #f7f3ec;
@@ -9,7 +11,14 @@
   --ink: #111111;
   --ink-2: #2a2724;
   --muted: #5d5850;
-  --accent: #9c561d;
+  --accent: #b23d12;        /* small text on light backgrounds (5.3:1 on ivory) */
+  --burgundy: #300010;
+  --burgundy-2: #4a0a1c;
+  --cream: #fff0c8;
+  --cream-dim: #d9c7a6;     /* body text on burgundy (11:1) */
+  --lamp: #e5531a;          /* lamp orange: large/decorative use only */
+  --lamp-light: #ff8a3d;    /* text accents on burgundy (7.9:1) */
+  --glow: 0 1px 2px rgb(48 0 16 / 6%), 0 26px 50px -24px rgb(229 83 26 / 45%);
   --white: #ffffff;
   --focus: #1f5fbf;
   --radius-lg: 22px;
@@ -19,6 +28,7 @@
   --wrap: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
   --font: 'Cabinet Grotesk', system-ui, -apple-system, Arial, sans-serif;
+  --font-display: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -48,10 +58,10 @@ img, svg, picture { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; }
 p { margin: 0 0 1em; }
-h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.03em; font-weight: 900; text-wrap: balance; }
 h1 { font-size: clamp(2.35rem, 6vw, 4.25rem); letter-spacing: -0.035em; }
 h2 { font-size: clamp(1.85rem, 4vw, 2.85rem); }
-h3 { font-size: 1.2rem; letter-spacing: -0.015em; line-height: 1.25; }
+h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
 ul { padding-left: 1.2em; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
@@ -94,14 +104,15 @@ ul { padding-left: 1.2em; }
   cursor: pointer;
   transition: background-color 0.18s, color 0.18s, transform 0.18s;
 }
-.btn:hover { background: #2b2b2b; }
+.btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
 .btn--ghost { background: transparent; color: var(--ink); }
 .btn--sm { min-height: 44px; padding: 10px 20px; font-size: 0.95rem; }
-.btn--ghost:hover { background: var(--ink); color: var(--ivory-2); }
+.btn--ghost:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--cream); }
 .btn--light { background: var(--ivory-2); color: var(--ink); border-color: var(--ivory-2); }
 .btn--light:hover { background: #fff; }
 .btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
-.btn .arrow { width: 16px; height: 16px; flex: none; }
+.btn .arrow { width: 16px; height: 16px; flex: none; transition: transform 0.18s; }
+.btn:hover .arrow, .btn:focus-visible .arrow { transform: translate(2px, -2px); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .center .btn-row { justify-content: center; }
 
@@ -142,7 +153,7 @@ ul { padding-left: 1.2em; }
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='%23fbf8f3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;
+  background: var(--burgundy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='%23fbf8f3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;
 }
 
 .sr-only {
@@ -155,3 +166,9 @@ ul { padding-left: 1.2em; }
   padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--ivory-2); text-decoration: none;
 }
 .skip-link:focus { top: 12px; }
+
+/* Scroll reveal: only active when JS has run (html.reveal-on) and motion is allowed; content is visible otherwise. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; transition-delay: var(--reveal-delay, 0ms); }
+  .reveal-on [data-reveal].is-visible { opacity: 1; transform: none; }
+}
