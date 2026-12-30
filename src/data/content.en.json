@@ -7,7 +7,8 @@
     "alt": "Visual composition with the Thethi Guide and Gjeçaj screens and the clinic concept marked DEMO.",
     "ogAlt": "Websites designed around your business. — LB STUDIO",
     "heroCtas": [
-      "Let’s talk about your project"
+      "Let’s talk about your project",
+      "See projects"
     ],
     "sections": [
       {
@@ -180,8 +181,8 @@
           "answer": "Yes. We check the configuration and the access needed to connect it to the new website. Changes to email or other services are planned separately."
         }
       ],
-      "imageCaption": "Web design illustration; not a screenshot of another project.",
-      "alt": "Illustration of a website structure on desktop and phone.",
+      "imageCaption": "An example of our work: the Av. Aleks Bzhetaj website.",
+      "alt": "The Av. Aleks Bzhetaj website on desktop and phone.",
       "formHeading": "Let’s talk about web design & development."
     },
     "dyqane-online": {
@@ -247,7 +248,7 @@
           "answer": "Fees for payment, shipping and other services are set by those providers. The project proposal separates development costs from external services."
         }
       ],
-      "imageCaption": "Bogdani concept — demonstration view with no public link. Use of the brand and photos remains to be confirmed before publication.",
+      "imageCaption": "A design concept for a clothing store, not a client project.",
       "alt": "Concept of an online store with the Bogdani brand, a clothing catalogue and models.",
       "formHeading": "Let’s talk about online stores."
     },
@@ -314,7 +315,7 @@
           "answer": "Not every project has the same needs. The example is for presentation; the features and limits of your solution are defined in the proposal."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "An example of our work: table booking at Gjeçaj.",
       "alt": "The public Gjeçaj table booking form.",
       "formHeading": "Let’s talk about bookings & web apps."
     },
@@ -381,7 +382,7 @@
           "answer": "It depends on the agreement. Content changes, new development and technical care should be separated in the maintenance plan."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "",
       "alt": "Illustration of content, structure and technical checks.",
       "formHeading": "Let’s talk about SEO & maintenance."
     },
@@ -448,7 +449,7 @@
           "answer": "There may be costs for the AI provider, hosting and maintenance. They depend on the solution and usage and are kept separate from development."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "An example of our work: the Thethi Guide assistant.",
       "alt": "The AI assistant in the Thethi Guide redesign.",
       "formHeading": "Let’s talk about a custom chatbot."
     },
@@ -515,7 +516,7 @@
           "answer": "Accounts or plans that provide integration access may be required. Access and fees are confirmed for each tool."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "",
       "alt": "Illustration of the flow from a form to a system and a notification.",
       "formHeading": "Let’s talk about integrations & automation."
     },
@@ -582,7 +583,7 @@
           "answer": "Not necessarily. Hreflang is used between pages that are matching versions; pages without an equivalent are handled separately."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "",
       "alt": "Illustration of content in Albanian, English and Italian.",
       "formHeading": "Let’s talk about multilingual websites."
     },
@@ -649,7 +650,7 @@
           "answer": "Not always. We decide whether it has lasting, distinct content for search or serves a temporary campaign."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "",
       "alt": "The Ora e Maleve Coming Soon page.",
       "formHeading": "Let’s talk about landing pages."
     },
@@ -716,7 +717,7 @@
           "answer": "It can be built as an additional feature. An information menu and an ordering system have different needs and are defined separately."
         }
       ],
-      "imageCaption": "Visual example of the service; features are defined per project.",
+      "imageCaption": "An example of our work: the Gjeçaj online menu.",
       "alt": "The public Gjeçaj menu with categories, dishes and prices.",
       "formHeading": "Let’s talk about online menus & QR."
     }
@@ -727,14 +728,14 @@
       "description": "The Thethi Guide presentation: destinations, an interactive map and an AI assistant for the Albanian Alps. See the project’s structure and screens.",
       "intro": "A website that organises information about destinations and travel in the Albanian Alps.",
       "context": "Visitors look for places to explore and information that helps them plan their trip. The content connects destinations, experiences and places on the map.",
-      "solution": "The redesign presentation brings together the destinations, the map and the AI assistant. The screens come from the newly prepared version; the external button opens the public domain, whose look may change until the redesign is published.",
+      "solution": "The redesign brings destinations, the interactive map and the AI assistant together, so visitors can go from an idea to a travel plan.",
       "features": [
         "Organisation of destinations and tourism content.",
         "Map with categories and points of interest.",
         "AI assistant with suggested questions and a contact link."
       ],
       "visibleStatusLabel": "Redesign presentation",
-      "visibleImageNotice": "Redesign presentation. The external link opens the public website, which may still show the previous design.",
+      "visibleImageNotice": "These screens show the redesign; the public website may look different.",
       "alt": "Thethi Guide screens with destinations, a map and an AI assistant."
     },
     "gjecaj-guesthouse-restaurant": {
@@ -756,7 +757,7 @@
       "description": "The Gjeçaj booking system with date, time, party size and area selection. See the web application presentation in the LB STUDIO portfolio.",
       "intro": "From choosing the date and time to managing the booking.",
       "context": "A booking connects the customer’s request with the times, seats and status that staff need to follow. The experience must be clear on both sides.",
-      "solution": "The public page lets customers choose the number of guests, the area, the date and the time. The presentation separates the public form from the admin dashboard; dashboard screens use demonstration data only.",
+      "solution": "Guests choose the party size, area, date and time on a single page. Staff follow the bookings from a separate dashboard.",
       "features": [
         "Choice of number of guests, date and time.",
         "Indoor, Outdoor or no-preference selection.",
@@ -769,7 +770,7 @@
       "description": "The Baby Gifts Albania website with a catalogue of personalised baby gifts, prices and ordering via WhatsApp. See the presentation in the LB STUDIO portfolio.",
       "intro": "A presentation of handmade, personalised baby gifts.",
       "context": "Product photos and information about personalisation are a central part of the offer. Visitors need to understand what is presented and how to ask for information.",
-      "solution": "The website presents personalised gifts, a catalogue with prices and a link to order on WhatsApp. It is not presented as a store with a cart, checkout or online payment.",
+      "solution": "The website presents the gifts in a catalogue with photos and prices. Orders continue directly on WhatsApp, where customers discuss personalisation.",
       "features": [
         "Product catalogue with photos and prices.",
         "Information about gift personalisation.",
@@ -782,7 +783,7 @@
       "description": "A website for the legal services of Av. Aleks Bzhetaj, with service pages and contact for consultations. A project in the LB STUDIO portfolio.",
       "intro": "A website that organises legal services and the path to a consultation.",
       "context": "Visitors need to understand which matters the office handles and where to find information about the service they need.",
-      "solution": "The structure includes the homepage, the service pages and contact. The portfolio screens present the homepage and the family law page, with serif typography and dark and gold tones.",
+      "solution": "Each legal service has its own page, with a clear path to a consultation. Serif typography with dark and gold tones gives the office a serious look.",
       "features": [
         "Dedicated pages for legal services.",
         "Presentation of the office and contact options."
@@ -808,7 +809,7 @@
       "description": "The Gjeçaj online menu with categories, photos, descriptions and prices, in Albanian and English. See the project’s desktop and mobile views.",
       "intro": "Dishes, descriptions and prices in a menu designed for mobile.",
       "context": "Customers need to find dishes and the related information while moving easily between categories. For a restaurant with foreign visitors, a language choice is also necessary.",
-      "solution": "The menu presents categories, dish photos, descriptions and prices. The screens show the Albanian / English switch. Opening with a QR code can be linked to the final confirmed URL.",
+      "solution": "The menu presents categories, dish photos, descriptions and prices, with a choice between Albanian and English and a layout made for phones.",
       "features": [
         "Menu categories and subsections.",
         "Photos, descriptions and prices.",
@@ -841,41 +842,33 @@
   },
   "privacy": {
     "title": "Privacy policy | LB STUDIO",
-    "description": "Information about contact data, use of the form and privacy at LB STUDIO. The policy is completed based on the configured services.",
+    "description": "How LB STUDIO handles contact data: the form hands your message to WhatsApp, the website stores nothing and uses no analytics.",
     "h1": "Privacy policy",
-    "intro": "This text is a draft to be completed and reviewed before publication.",
+    "intro": "How LB STUDIO handles data when you visit this website or write to us.",
     "sections": [
       {
-        "heading": "Who processes the data",
-        "body": "Controller: [CONFIRMED LEGAL NAME]. Privacy contact: [PUBLIC EMAIL]. LB STUDIO is the brand presented on this website. The legal identity must be filled in accurately; using the brand does not replace this information."
+        "heading": "Who is responsible for the data",
+        "body": "LB STUDIO. For any question or request about your data, write to us or call +355 69 753 6334."
       },
       {
         "heading": "The contact form",
-        "body": "When you write to us, we receive your name, email, the selected service and the content of your message. We use them to handle your request and communicate about the project. Marked fields are required to send the form. Do not send documents or sensitive data in the message."
+        "body": "The name, service and message you type are not stored or sent by this website. When you press the button they are placed in a WhatsApp message that you see before sending. Do not include sensitive data in the message."
       },
       {
-        "heading": "Purposes and legal basis",
-        "body": "For each purpose the applicable legal basis is defined: [BASIS FOR PRE-CONTRACTUAL REQUESTS / CONFIRMED COMMUNICATION]. If legitimate interest is used, the interest is explained. A contact request does not automatically act as a marketing subscription."
+        "heading": "When you write to us on WhatsApp",
+        "body": "Once you send the message, we see your number, your profile and the content of the conversation. We use them only to answer your request and talk about the project, not for marketing. WhatsApp’s own privacy policy also applies."
       },
       {
-        "heading": "Providers and transfers",
-        "body": "Hosting: [PROVIDER AND LOCATION]. Form and email: [PROVIDERS]. Measurement tools: [TOOLS OR NONE]. Recipients, roles, processing outside the relevant jurisdiction and transfer safeguards are described where they apply: [REAL DETAILS]."
-      },
-      {
-        "heading": "Data retention",
-        "body": "Requests are kept for [CONFIRMED PERIOD OR CRITERION]. If a contractual relationship starts, separate periods may apply for project documents and legal obligations. Retention for emails, logs and backups is confirmed separately."
+        "heading": "Technical services",
+        "body": "The website is hosted by Vercel and some fonts are loaded from Fontshare. As with any website, these services receive your IP address and technical browser data in order to display the page."
       },
       {
         "heading": "Cookies and measurement",
-        "body": "Actual list: [NAME, PURPOSE, PROVIDER, DURATION]. If no analytics is used, this is stated clearly. Where consent is required, the relevant tools are activated after the visitor’s choice, and the choice can be changed at [COOKIE CONTROL]."
+        "body": "This website does not use analytics, advertising or tracking cookies."
       },
       {
-        "heading": "Your rights and requests",
-        "body": "Under the applicable law, you can request access, rectification, erasure, restriction, objection or portability where applicable. If processing is based on consent, you can withdraw it. Contact for requests: [EMAIL]. You can lodge a complaint with the competent authority: [AUTHORITY BY JURISDICTION]."
-      },
-      {
-        "heading": "Automated decision-making and updates",
-        "body": "Confirm whether automated decision-making or profiling is used and describe it where it applies: [ACTUAL STATUS]. Last updated: [APPROVAL DATE]."
+        "heading": "Your rights",
+        "body": "You can ask us what data we hold from our conversation, and have it corrected or deleted. Write to us on the number above."
       }
     ]
   },
@@ -889,7 +882,7 @@
     "submit": "Send request",
     "success": "Your request was sent. Thank you for telling us about your project.",
     "error": "Your request was not sent. Please try again or use another way to contact us.",
-    "privacy": "Form data is used to handle your request.",
+    "privacy": "This website does not store these details. The message opens in WhatsApp and you send it yourself.",
     "errors": {
       "name": "Please enter your name.",
       "email": "Please enter a valid email address.",

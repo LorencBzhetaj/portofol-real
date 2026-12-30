@@ -17,6 +17,7 @@ const servicesHub = L('/sherbimet');
   <div class="wrap bar">
     <a class="brand" href={L('/')} aria-label={t.brandHome}>
       <svg class="brand-mark" viewBox="-16 -16 250 243" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M0 0H32V99C32 108 39 115 48 115H138A16 16 0 0 1 138 147H48C21 147 0 126 0 99Z"/><path d="M63 53H138C182 53 218 88 218 132C218 176 182 211 138 211H48C22 211 4 191 0 165H32C35 174 40 179 49 179H138C164 179 186 158 186 132C186 106 164 85 138 85H63Z"/></g></svg>
+      <span class="brand-name">LB STUDIO</span>
     </a>
     <div class="bar-end">
       <a class="lang lang--bar" href={switchHref} hreflang={otherLang} lang={otherLang} aria-label={t.switchLabel}>{t.switchShort}</a>
@@ -43,7 +44,8 @@ const servicesHub = L('/sherbimet');
             <li class="sub-all"><a href={servicesHub}>{t.allServices} <Arrow dir="right" /></a></li>
           </ul>
         </li>
-        <li><a href="/blog" aria-current={isCurrent('/blog') ? 'page' : undefined}>Blog</a></li>
+        {/* The blog exists only in Albanian, so the English menu does not link to it. */}
+        {lang === 'sq' && <li><a href="/blog" aria-current={isCurrent('/blog') ? 'page' : undefined}>Blog</a></li>}
         <li><a href={L('/#si-punojme')}>{t.howWeWork}</a></li>
         <li class="lang-item"><a class="lang" href={switchHref} hreflang={otherLang} lang={otherLang} aria-label={t.switchLabel}>{t.switchShort}</a></li>
         <li class="cta"><a class="btn" href={L('/kontakt')} aria-current={current === L('/kontakt') ? 'page' : undefined}>{t.contact} <Arrow /></a></li>
@@ -121,8 +123,8 @@ const servicesHub = L('/sherbimet');
   }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
   .brand { display: flex; align-items: center; gap: 9px; flex: none; text-decoration: none; color: inherit; }
-  .brand-mark { width: 22px; height: 22px; flex: none; }
-  .brand-name { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+  .brand-mark { width: 26px; height: 26px; flex: none; }
+  .brand-name { font-size: 0.9rem; white-space: nowrap; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
   .bar-end { display: none; }
   .top { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
   .top > li > a:not(.btn):not(.lang), .sub-head > a { font-size: 0.97rem; font-weight: 500; text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; }

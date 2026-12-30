@@ -1,6 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
-import { getContent, formEndpoint, ui, type Lang } from '../lib/site';
+import { config, getContent, formEndpoint, ui, type Lang } from '../lib/site';
 
 interface Props {
   id: string;
@@ -18,6 +18,8 @@ const form = c.contact.form;
 const t = ui[lang].form;
 const H = headingLevel;
 const field = (name: string) => form.fields.find((f) => f.name === name)!;
+// Without a form endpoint the filled-in form is handed over as a ready WhatsApp message.
+const viaWhatsapp = !formEndpoint && Boolean(config.whatsapp);
 const enabled = Boolean(formEndpoint);
 ---
 <div class:list={['contact-form', tone]}>
@@ -34,20 +36,25 @@ const enabled = Boolean(formEndpoint);
     data-msg-error={form.error}
     data-msg-disabled={t.disabled}
     data-msg-sending={t.sending}
+    data-whatsapp={viaWhatsapp ? config.whatsapp : undefined}
+    data-wa-intro={t.waIntro}
+    data-wa-service={t.waService}
+    data-wa-opened={t.waOpened}
+    data-wa-retry={t.waRetry}
     aria-labelledby={heading ? `${id}-title` : undefined}
     aria-label={heading ? undefined : t.label}
   >
-    <div class="row">
+    <div class:list={['row', { 'row--single': viaWhatsapp }]}>
       <div class="field">
         <label for={`${id}-name`}>{field('name').label} <span class="req" aria-hidden="true">*</span></label>
         <input id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby={`${id}-name-err`} />
         <p class="err" id={`${id}-name-err`} data-msg={form.errors.name} hidden></p>
       </div>
-      <div class="field">
+      {!viaWhatsapp && <div class="field">
         <label for={`${id}-email`}>{field('email').label} <span class="req" aria-hidden="true">*</span></label>
         <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby={`${id}-email-err`} />
         <p class="err" id={`${id}-email-err`} data-msg={form.errors.email} hidden></p>
-      </div>
+      </div>}
     </div>
     <div class="field">
       <label for={`${id}-service`}>{field('service').label}</label>
@@ -71,7 +78,7 @@ const enabled = Boolean(formEndpoint);
     <p class="fields-note"><span aria-hidden="true">*</span> {t.required}</p>
     <div class="actions">
       <button class="btn" type="submit" disabled={!enabled} data-submit>
-        <span data-label>{form.submit}</span> <Arrow />
+        <span data-label>{viaWhatsapp ? t.waSubmit : form.submit}</span> <Arrow />
       </button>
     </div>
     <div class="status" role="status" aria-live="polite" data-status hidden></div>
@@ -107,11 +114,11 @@ const enabled = Boolean(formEndpoint);
     };
     const validate = () => {
       const name = form.elements.namedItem('name') as HTMLInputElement;
-      const email = form.elements.namedItem('email') as HTMLInputElement;
+      const email = form.elements.namedItem('email') as HTMLInputElement | null; // absent in WhatsApp mode
       const message = form.elements.namedItem('message') as HTMLTextAreaElement;
       const bad = [
         setError(name, name.value.trim().length < 2) && name,
-        setError(email, !EMAIL.test(email.value.trim())) && email,
+        email && setError(email, !EMAIL.test(email.value.trim())) && email,
         setError(message, message.value.trim().length < 10) && message,
       ].filter(Boolean) as HTMLElement[];
       bad[0]?.focus();
@@ -126,6 +133,20 @@ const enabled = Boolean(formEndpoint);
       e.preventDefault();
       status.hidden = true;
       if (!validate()) return;
+      if (!endpoint && form.dataset.whatsapp) {
+        // Hand over to WhatsApp: the visitor reviews the message there and sends it. Never reported as sent.
+        const get = (n: string) => String(new FormData(form).get(n) ?? '').trim();
+        const select = form.querySelector<HTMLSelectElement>('select[name="service"]');
+        const lines = [form.dataset.waIntro!.replace('{name}', () => get('name'))];
+        if (select?.value) lines.push(`${form.dataset.waService} ${select.selectedOptions[0].text}`);
+        lines.push('', get('message'));
+        const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener');
+        showStatus('info', form.dataset.waOpened! + ' ');
+        const retry = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener', textContent: form.dataset.waRetry! });
+        status.append(retry);
+        return;
+      }
       if (!endpoint) {
         // No backend configured: never pretend the request was sent.
         showStatus('info', form.dataset.msgDisabled!);
@@ -169,6 +190,7 @@ const enabled = Boolean(formEndpoint);
   .form-heading { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 20px; }
   form { display: grid; gap: 16px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--ivory-2); border: 1px solid var(--line); color: var(--ink); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .row--single { grid-template-columns: 1fr; }
   .field { display: grid; gap: 6px; min-width: 0; }
   label { font-weight: 600; font-size: 0.93rem; }
   .req { color: var(--accent); }

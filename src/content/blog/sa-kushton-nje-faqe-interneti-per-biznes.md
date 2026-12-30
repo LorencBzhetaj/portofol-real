@@ -5,7 +5,7 @@ description: "Çfarë ndikon në çmimin e një faqeje interneti: përmbajtja, d
 excerpt: "Çmimi varet nga puna që duhet të bëjë faqja. Ja si të përcaktosh kërkesat dhe të krahasosh ofertat pa lënë jashtë kostot e vazhdueshme."
 category: "Planifikimi i faqes"
 author: "LB STUDIO"
-draft: true
+draft: false
 wordCount: 542
 readingTimeMinutes: 3
 ---

@@ -4,7 +4,7 @@ URL: `/privatesia`
 
 Meta title: Politika e privatësisë | LB STUDIO
 
-Meta description: Informacion për të dhënat e kontaktit, përdorimin e formularit dhe privatësinë në LB STUDIO. Politika plotësohet sipas shërbimeve të konfiguruara.
+Meta description: Si i trajton LB STUDIO të dhënat e kontaktit: formulari dërgon mesazhin në WhatsApp, faqja nuk ruan të dhëna dhe nuk përdor analytics.
 
 Ky tekst është draft për plotësim dhe rishikim para publikimit.
 

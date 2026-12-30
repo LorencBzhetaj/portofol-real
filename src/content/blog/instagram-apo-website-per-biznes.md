@@ -5,7 +5,7 @@ description: "Kur i mjafton Instagrami biznesit dhe kur duhet një website? Krah
 excerpt: "Instagrami ndihmon me komunikimin dhe zbulimin e biznesit. Website-i organizon informacionin dhe veprimet. Vendimi varet nga nevojat e klientëve."
 category: "Prania online"
 author: "LB STUDIO"
-draft: true
+draft: false
 wordCount: 548
 readingTimeMinutes: 3
 ---

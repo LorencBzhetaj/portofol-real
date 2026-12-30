@@ -89,12 +89,12 @@
       "krijim faqe web ne Shqiperi"
     ],
     "featuredImage": {
-      "path": "/images/services/dizajn-zhvillim-web.svg",
-      "alt": "Ilustrim i strukturës së një faqeje web në desktop dhe telefon.",
+      "path": "/images/project-cards/aleks-bzhetaj.png",
+      "alt": "Website-i i Av. Aleks Bzhetaj në desktop dhe telefon.",
       "status": "included_review_before_publish",
       "ogPath": "/images/og/sherbimet--dizajn-zhvillim-web.png",
-      "width": 1200,
-      "height": 750,
+      "width": 1512,
+      "height": 1040,
       "ogWidth": 1200,
       "ogHeight": 630,
       "ogAlt": "Dizajn dhe zhvillim web për biznesin tënd. — LB STUDIO"
@@ -504,7 +504,7 @@
     "path": "/privatesia",
     "kind": "privacy",
     "title": "Politika e privatësisë | LB STUDIO",
-    "description": "Informacion për të dhënat e kontaktit, përdorimin e formularit dhe privatësinë në LB STUDIO. Politika plotësohet sipas shërbimeve të konfiguruara.",
+    "description": "Si i trajton LB STUDIO të dhënat e kontaktit: formulari dërgon mesazhin në WhatsApp, faqja nuk ruan të dhëna dhe nuk përdor analytics.",
     "h1": "Politika e privatësisë",
     "language": "sq",
     "indexPolicy": "noindex_until_privacy_completed",

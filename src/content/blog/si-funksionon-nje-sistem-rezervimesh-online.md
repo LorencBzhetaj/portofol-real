@@ -5,7 +5,7 @@ description: "Nga zgjedhja e orarit te konfirmimi: si funksionon një sistem rez
 excerpt: "Formulari është vetëm fillimi. Një sistem rezervimesh duhet të lidhë disponueshmërinë, rregullat e biznesit, konfirmimin dhe punën e stafit."
 category: "Rezervime dhe sisteme web"
 author: "LB STUDIO"
-draft: true
+draft: false
 wordCount: 564
 readingTimeMinutes: 3
 ---

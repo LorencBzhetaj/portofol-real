@@ -140,6 +140,10 @@
       {
         "label": "Flasim për projektin",
         "href": "/kontakt"
+      },
+      {
+        "label": "Shiko projektet",
+        "href": "/#projekte"
       }
     ]
   },
@@ -287,12 +291,12 @@
         "krijim faqe web ne Shqiperi"
       ],
       "featuredImage": {
-        "path": "/images/services/dizajn-zhvillim-web.svg",
-        "alt": "Ilustrim i strukturës së një faqeje web në desktop dhe telefon.",
+        "path": "/images/project-cards/aleks-bzhetaj.png",
+        "alt": "Website-i i Av. Aleks Bzhetaj në desktop dhe telefon.",
         "status": "included_review_before_publish",
         "ogPath": "/images/og/sherbimet--dizajn-zhvillim-web.png",
-        "width": 1200,
-        "height": 750,
+        "width": 1512,
+        "height": 1040,
         "ogWidth": 1200,
         "ogHeight": 630,
         "ogAlt": "Dizajn dhe zhvillim web për biznesin tënd. — LB STUDIO"
@@ -380,7 +384,7 @@
         "selectedService": "dizajn-zhvillim-web",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Ilustrim i dizajnit web; jo screenshot i një projekti tjetër."
+      "imageCaption": "Shembull nga puna jonë: website-i i Av. Aleks Bzhetaj."
     },
     {
       "slug": "dyqane-online",
@@ -519,7 +523,7 @@
         "selectedService": "dyqane-online",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Koncept Bogdani — pamje demonstrimi pa link publik. Përdorimi i markës dhe fotografive mbetet për konfirmim para publikimit.",
+      "imageCaption": "Koncept dizajni për një dyqan veshjesh, jo projekt klienti.",
       "visibleStatusLabel": "Koncept"
     },
     {
@@ -667,7 +671,7 @@
         "selectedService": "rezervime-web-apps",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": "Shembull nga puna jonë: rezervimi i tavolinës te Gjeçaj."
     },
     {
       "slug": "seo-mirembajtje",
@@ -806,7 +810,7 @@
         "selectedService": "seo-mirembajtje",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": ""
     },
     {
       "slug": "chatbot-custom",
@@ -953,7 +957,7 @@
         "selectedService": "chatbot-custom",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": "Shembull nga puna jonë: asistenti i Thethi Guide."
     },
     {
       "slug": "integrime-automatizime",
@@ -1100,7 +1104,7 @@
         "selectedService": "integrime-automatizime",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": ""
     },
     {
       "slug": "faqe-shumegjuheshe",
@@ -1259,7 +1263,7 @@
         "selectedService": "faqe-shumegjuheshe",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": ""
     },
     {
       "slug": "landing-pages",
@@ -1398,7 +1402,7 @@
         "selectedService": "landing-pages",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": ""
     },
     {
       "slug": "menu-online-qr",
@@ -1545,7 +1549,7 @@
         "selectedService": "menu-online-qr",
         "id": "kerkese-projekti"
       },
-      "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+      "imageCaption": "Shembull nga puna jonë: menuja online e Gjeçaj."
     }
   ],
   "projects": [
@@ -1558,7 +1562,7 @@
       "h1": "Thethi Guide",
       "intro": "Një website që organizon informacionin për destinacionet dhe udhëtimin në Alpet Shqiptare.",
       "context": "Vizitori kërkon vende për të eksploruar dhe informacion që e ndihmon të planifikojë udhëtimin. Përmbajtja lidhet me destinacionet, përvojat dhe vendet në hartë.",
-      "solution": "Prezantimi i ridizajnimit bashkon destinacionet, hartën dhe asistentin AI. Pamjet janë nga versioni i ri i përgatitur; butoni i jashtëm hap domainin publik, pamja e të cilit mund të ndryshojë deri në publikimin e ridizajnimit.",
+      "solution": "Ridizajnimi bashkon destinacionet, hartën interaktive dhe asistentin AI në një vend, që vizitori të kalojë nga ideja te plani i udhëtimit.",
       "features": [
         "Organizim i destinacioneve dhe përmbajtjes turistike.",
         "Hartë me kategori dhe pika interesi.",
@@ -1604,7 +1608,7 @@
       ],
       "presentationStatus": "redesign_preview_not_current_live_design",
       "visibleStatusLabel": "Prezantim i ridizajnimit",
-      "visibleImageNotice": "Prezantim i ridizajnimit. Linku i jashtëm hap faqen publike, e cila mund të ketë ende pamjen e mëparshme."
+      "visibleImageNotice": "Pamjet janë nga ridizajnimi; faqja publike mund të duket ndryshe."
     },
     {
       "slug": "gjecaj-guesthouse-restaurant",
@@ -1664,7 +1668,7 @@
       "h1": "Gjeçaj — Sistemi i rezervimeve",
       "intro": "Nga zgjedhja e datës dhe orarit te menaxhimi i rezervimit.",
       "context": "Rezervimi lidh kërkesën e klientit me oraret, vendet dhe gjendjen që duhet të ndjekë stafi. Përvoja duhet të jetë e qartë në të dyja anët.",
-      "solution": "Faqja publike lejon zgjedhjen e numrit të vizitorëve, zonës, datës dhe orarit. Prezantimi dallon formularin publik nga paneli i administrimit; pamjet e panelit përdorin vetëm të dhëna demonstrimi.",
+      "solution": "Klienti zgjedh numrin e personave, zonën, datën dhe orarin në një faqe të vetme. Stafi i ndjek rezervimet nga një panel i veçantë.",
       "features": [
         "Zgjedhje e numrit të vizitorëve, datës dhe orarit.",
         "Zgjedhje Indoor, Outdoor ose pa preferencë.",
@@ -1713,7 +1717,7 @@
       "h1": "Baby Gifts Albania",
       "intro": "Një prezantim për dhurata të punuara me dorë dhe të personalizuara për bebe.",
       "context": "Pamjet e produkteve dhe informacioni për personalizimin janë pjesë kryesore e ofertës. Vizitori duhet të kuptojë çfarë prezantohet dhe si të kërkojë informacion.",
-      "solution": "Faqja prezanton dhurata të personalizuara, një katalog me çmime dhe lidhje për porosi në WhatsApp. Nuk paraqitet si dyqan me shportë, checkout apo pagesë online.",
+      "solution": "Faqja paraqet dhuratat në një katalog me foto dhe çmime. Porosia vazhdon drejtpërdrejt në WhatsApp, ku klienti flet për personalizimin.",
       "features": [
         "Katalog produktesh me pamje dhe çmime.",
         "Informacion për personalizimin e dhuratave.",
@@ -1758,7 +1762,7 @@
       "h1": "Av. Aleks Bzhetaj",
       "intro": "Një website që organizon shërbimet ligjore dhe rrugën drejt konsultimit.",
       "context": "Vizitori duhet të kuptojë cilat çështje trajton zyra dhe ku mund të gjejë informacion për shërbimin që kërkon.",
-      "solution": "Struktura përfshin kryefaqen, faqet e shërbimeve dhe kontaktin. Pamjet e portofolit prezantojnë kryefaqen dhe faqen e së drejtës familjare, me tipografi serif dhe tone të errëta e ari.",
+      "solution": "Çdo shërbim ligjor ka faqen e vet, me rrugë të qartë drejt konsultimit. Tipografia serif dhe tonet e errëta me ari i japin zyrës pamje serioze.",
       "features": [
         "Faqe të dedikuara për shërbimet ligjore.",
         "Prezantim i zyrës dhe mënyrave të kontaktit."
@@ -1845,7 +1849,7 @@
       "h1": "Gjeçaj — Menu online",
       "intro": "Pjatat, përshkrimet dhe çmimet në një menu të përshtatur për telefon.",
       "context": "Klienti duhet të gjejë pjatat dhe informacionin përkatës duke kaluar lehtësisht mes kategorive. Për një restorant me vizitorë të huaj, zgjedhja e gjuhës është gjithashtu e nevojshme.",
-      "solution": "Menuja prezanton kategori, foto të pjatave, përshkrime dhe çmime. Pamjet tregojnë zgjedhjen shqip / anglisht. Hapja me QR mund të lidhet me URL-në përfundimtare të konfirmuar.",
+      "solution": "Menuja paraqet kategoritë, fotot e pjatave, përshkrimet dhe çmimet, me zgjedhje mes shqipes dhe anglishtes dhe pamje të përshtatur për telefon.",
       "features": [
         "Kategori dhe nënndarje të menusë.",
         "Foto, përshkrime dhe çmime.",
@@ -1948,7 +1952,7 @@
       "submit": "Dërgo kërkesën",
       "success": "Kërkesa u dërgua. Faleminderit që na tregove për projektin.",
       "error": "Kërkesa nuk u dërgua. Provo përsëri ose përdor mënyrën tjetër të kontaktit.",
-      "privacy": "Të dhënat e formularit përdoren për të trajtuar kërkesën tënde.",
+      "privacy": "Faqja nuk i ruan këto të dhëna. Mesazhi hapet në WhatsApp dhe e dërgon ti vetë.",
       "note": "Publiko success vetëm pas konfirmimit të dorëzimit. Nuk ka afat përgjigjeje të premtuar. Lidhja e privatësisë dhe kontakti alternativ duhen plotësuar.",
       "privacyHref": "/privatesia",
       "endpoint": null,
@@ -1967,43 +1971,35 @@
   "privacy": {
     "path": "/privatesia",
     "title": "Politika e privatësisë | LB STUDIO",
-    "description": "Informacion për të dhënat e kontaktit, përdorimin e formularit dhe privatësinë në LB STUDIO. Politika plotësohet sipas shërbimeve të konfiguruara.",
+    "description": "Si i trajton LB STUDIO të dhënat e kontaktit: formulari dërgon mesazhin në WhatsApp, faqja nuk ruan të dhëna dhe nuk përdor analytics.",
     "h1": "Politika e privatësisë",
-    "intro": "Ky tekst është draft për plotësim dhe rishikim para publikimit.",
+    "intro": "Si i trajton LB STUDIO të dhënat kur viziton këtë faqe ose na shkruan.",
     "keywordTargets": [],
     "draftOnly": true,
     "sections": [
       {
-        "heading": "Kush i përpunon të dhënat",
-        "body": "Kontrolluesi: [EMËRTIMI LIGJOR I KONFIRMUAR]. Kontakt privatësie: [EMAIL PUBLIK]. LB STUDIO është marka e prezantuar në këtë website. Identiteti ligjor duhet të plotësohet saktë; përdorimi i markës nuk e zëvendëson këtë informacion."
+        "heading": "Kush përgjigjet për të dhënat",
+        "body": "LB STUDIO. Për çdo pyetje ose kërkesë për të dhënat e tua, na shkruaj ose na telefono në +355 69 753 6334."
       },
       {
         "heading": "Formulari i kontaktit",
-        "body": "Kur na shkruan, marrim emrin, email-in, shërbimin e përzgjedhur dhe përmbajtjen e mesazhit. I përdorim për të trajtuar kërkesën dhe komunikimin për projektin. Fushat e shënuara janë të nevojshme për të dërguar formularin. Mos dërgo dokumente ose të dhëna të ndjeshme në mesazh."
+        "body": "Emri, shërbimi dhe mesazhi që shkruan nuk ruhen dhe nuk dërgohen nga kjo faqe. Kur shtyp butonin, ato vendosen në një mesazh WhatsApp që e sheh përpara se ta dërgosh. Mos shkruaj të dhëna të ndjeshme në mesazh."
       },
       {
-        "heading": "Qëllimet dhe baza e përpunimit",
-        "body": "Për çdo qëllim përcaktohet baza ligjore e zbatueshme: [BAZA PËR KËRKESAT PARAKONTRAKTORE / KOMUNIKIMIN E KONFIRMUAR]. Nëse përdoret interesi legjitim, shpjegohet interesi. Kërkesa për kontakt nuk shërben automatikisht si abonim marketingu."
+        "heading": "Kur na shkruan në WhatsApp",
+        "body": "Pasi e dërgon mesazhin, ne shohim numrin tënd, profilin dhe përmbajtjen e bisedës. I përdorim vetëm për t’iu përgjigjur kërkesës dhe për të folur për projektin, jo për marketing. Për WhatsApp zbatohet edhe politika e privatësisë e vetë shërbimit."
       },
       {
-        "heading": "Ofruesit dhe transferimet",
-        "body": "Hostimi: [OFRUESI DHE VENDI]. Formulari dhe email-i: [OFRUESIT]. Mjetet e matjes: [MJETET OSE ASNJË]. Përshkruhen marrësit, rolet, përpunimi jashtë juridiksionit përkatës dhe masat për transferime, kur zbatohen: [DETAJE REALE]."
-      },
-      {
-        "heading": "Ruajtja e të dhënave",
-        "body": "Kërkesat ruhen për [AFATI OSE KRITERI I KONFIRMUAR]. Nëse fillon një marrëdhënie kontraktuale, mund të zbatohen afate të veçanta për dokumentet e projektit dhe detyrimet ligjore. Konfirmohen veçmas afatet e email-eve, log-eve dhe backup-eve."
+        "heading": "Shërbimet teknike",
+        "body": "Faqja hostohet nga Vercel dhe një pjesë e fonteve ngarkohet nga Fontshare. Si çdo faqe interneti, këto shërbime marrin adresën IP dhe të dhëna teknike të shfletuesit për ta shfaqur faqen."
       },
       {
         "heading": "Cookies dhe matja",
-        "body": "Lista reale: [EMRI, QËLLIMI, OFRUESI, AFATI]. Nëse nuk përdoret analytics, shkruhet qartë. Kur kërkohet pëlqim, mjetet përkatëse aktivizohen pas zgjedhjes së vizitorit dhe zgjedhja mund të ndryshohet te [KONTROLLI I COOKIES]."
+        "body": "Kjo faqe nuk përdor analytics, reklama apo cookies për ndjekje."
       },
       {
-        "heading": "Të drejtat dhe kërkesat",
-        "body": "Sipas ligjit të zbatueshëm, mund të kërkosh akses, korrigjim, fshirje, kufizim, kundërshtim ose portabilitet kur zbatohet. Nëse përpunimi bazohet në pëlqim, mund ta tërheqësh atë. Kontakti për kërkesat: [EMAIL]. Mund të ankohesh pranë autoritetit kompetent: [AUTORITETI SIPAS JURIDIKSIONIT]."
-      },
-      {
-        "heading": "Vendimmarrja automatike dhe përditësimet",
-        "body": "Konfirmo nëse përdoret vendimmarrje automatike ose profilizim dhe përshkruaje kur zbatohet: [GJENDJA REALE]. Përditësimi i fundit: [DATA E MIRATIMIT]."
+        "heading": "Të drejtat e tua",
+        "body": "Mund të na kërkosh çfarë të dhënash kemi nga biseda jonë, t’i korrigjosh ose t’i fshijmë. Na shkruaj në numrin e mësipërm."
       }
     ],
     "featuredImage": {

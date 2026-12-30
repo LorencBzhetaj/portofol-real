@@ -5,18 +5,18 @@
     "href": "/sherbimet/dizajn-zhvillim-web",
     "description": "Ndërtojmë faqe web që shpjegojnë çfarë ofron biznesi yt dhe e bëjnë të thjeshtë hapin e radhës: një kontakt, kërkesë apo rezervim.",
     "image": {
-      "path": "/images/services/dizajn-zhvillim-web.svg",
-      "alt": "Ilustrim i strukturës së një faqeje web në desktop dhe telefon.",
+      "path": "/images/project-cards/aleks-bzhetaj.png",
+      "alt": "Website-i i Av. Aleks Bzhetaj në desktop dhe telefon.",
       "status": "included_review_before_publish",
       "ogPath": "/images/og/sherbimet--dizajn-zhvillim-web.png",
-      "width": 1200,
-      "height": 750,
+      "width": 1512,
+      "height": 1040,
       "ogWidth": 1200,
       "ogHeight": 630,
       "ogAlt": "Dizajn dhe zhvillim web për biznesin tënd. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Ilustrim i dizajnit web; jo screenshot i një projekti tjetër."
+    "imageCaption": "Shembull nga puna jonë: website-i i Av. Aleks Bzhetaj."
   },
   {
     "type": "service",
@@ -35,7 +35,7 @@
       "ogAlt": "Dyqani yt online, nga produkti te porosia. — LB STUDIO"
     },
     "visibleStatusLabel": "Koncept",
-    "imageCaption": "Koncept Bogdani — pamje demonstrimi pa link publik. Përdorimi i markës dhe fotografive mbetet për konfirmim para publikimit."
+    "imageCaption": "Koncept dizajni për një dyqan veshjesh, jo projekt klienti."
   },
   {
     "type": "service",
@@ -54,7 +54,7 @@
       "ogAlt": "Rezervime dhe menaxhim sipas mënyrës si punon. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": "Shembull nga puna jonë: rezervimi i tavolinës te Gjeçaj."
   },
   {
     "type": "service",
@@ -73,7 +73,7 @@
       "ogAlt": "Një faqe e kuptueshme, e kontrolluar dhe e mirëmbajtur. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": ""
   },
   {
     "type": "service",
@@ -92,7 +92,7 @@
       "ogAlt": "Një chatbot që njeh përmbajtjen e biznesit tënd. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": "Shembull nga puna jonë: asistenti i Thethi Guide."
   },
   {
     "type": "service",
@@ -111,7 +111,7 @@
       "ogAlt": "Mjetet e biznesit tënd, të lidhura me një proces të qartë. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": ""
   },
   {
     "type": "service",
@@ -130,7 +130,7 @@
       "ogAlt": "Biznesi yt, i kuptueshëm në gjuhën e klientit. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": ""
   },
   {
     "type": "service",
@@ -149,7 +149,7 @@
       "ogAlt": "Një faqe e fokusuar te oferta dhe hapi i radhës. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": ""
   },
   {
     "type": "service",
@@ -168,7 +168,7 @@
       "ogAlt": "Menuja e restorantit, e hapur nga telefoni. — LB STUDIO"
     },
     "visibleStatusLabel": null,
-    "imageCaption": "Shembull vizual i shërbimit; funksionet përcaktohen sipas projektit."
+    "imageCaption": "Shembull nga puna jonë: menuja online e Gjeçaj."
   },
   {
     "type": "project",

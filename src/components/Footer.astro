@@ -1,11 +1,13 @@
 ---
-import { getContent, localize, ui, type Lang } from '../lib/site';
+import { config, getContent, localize, ui, whatsappUrl, type Lang } from '../lib/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const L = (p: string) => localize(p, lang);
 const services = getContent(lang).services;
+const phone: string | null = config.publicPhone;
+const wa = whatsappUrl(t.whatsappHello);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -13,6 +15,10 @@ const year = new Date().getFullYear();
     <div class="about">
       <a href={L('/')} aria-label={t.brandHome}><img src="/images/brand/lb-studio-lockup.svg" alt="LB STUDIO" width="356" height="100" loading="lazy" /></a>
       <p>{t.footerAbout}</p>
+      <ul class="direct">
+        {wa && <li><a href={wa} target="_blank" rel="noopener">{t.whatsapp}</a></li>}
+        {phone && <li><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></li>}
+      </ul>
     </div>
     <nav aria-label={t.footerPages}>
       <h2>{t.footerPages}</h2>
@@ -20,6 +26,7 @@ const year = new Date().getFullYear();
         <li><a href={L('/projektet')}>{t.projects}</a></li>
         <li><a href={L('/sherbimet')}>{t.services}</a></li>
         <li><a href={L('/#si-punojme')}>{t.howWeWork}</a></li>
+        {lang === 'sq' && <li><a href="/blog">Blog</a></li>}
         <li><a href={L('/kontakt')}>{t.contact}</a></li>
       </ul>
     </nav>
@@ -40,6 +47,8 @@ const year = new Date().getFullYear();
   .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
   .about img { width: 150px; height: auto; margin-bottom: 18px; }
   .about p { color: var(--muted); max-width: 42ch; font-size: 0.95rem; }
+  .direct { margin-top: 18px; }
+  .direct a { font-weight: 700; }
   h2 { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   ul a { text-decoration: none; font-size: 0.97rem; display: inline-block; padding: 2px 0; }

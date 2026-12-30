@@ -53,10 +53,10 @@ See `.env.example`.
 - `PRODUCTION=true` — runs the package publication guards. The build **fails** until
   `site-config.json` has a real domain, a public contact, `privacyReady`, `formDeliveryVerified`,
   `productionReady` and the approved `publishablePaths`.
-- `PUBLIC_FORM_ENDPOINT` — server endpoint for the form. Empty = the form validates but shows
-  "sending is not active yet"; it never shows a simulated success. When set, success is shown
-  only if the endpoint replies `2xx` with `{ "ok": true }`. Honeypot field `website` is sent and
-  must be rejected server-side; rate limiting belongs to the chosen runtime.
+- `PUBLIC_FORM_ENDPOINT` — optional server endpoint for the form. Empty = the filled-in form opens as a
+  ready WhatsApp message (`whatsapp` in `src/data/site-config.json`) that the visitor sends. When set,
+  success is shown only if the endpoint replies `2xx` with `{ "ok": true }`.
+- Vercel deploys **every push to `main` as Production** (portofol-real.vercel.app). Work on a branch.
 
 ## Before publishing (missing data)
 

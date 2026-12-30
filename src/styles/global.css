@@ -92,10 +92,10 @@ ul { padding-left: 1.2em; }
   gap: 10px;
   min-height: 48px;
   padding: 12px 24px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--burgundy);
   border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--ivory-2);
+  background: var(--burgundy);
+  color: var(--cream);
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -104,8 +104,8 @@ ul { padding-left: 1.2em; }
   cursor: pointer;
   transition: background-color 0.18s, color 0.18s, transform 0.18s;
 }
-.btn:hover { background: var(--burgundy); border-color: var(--burgundy); }
-.btn--ghost { background: transparent; color: var(--ink); }
+.btn:hover { background: #5c1026; border-color: #5c1026; }
+.btn--ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
 .btn--sm { min-height: 44px; padding: 10px 20px; font-size: 0.95rem; }
 .btn--ghost:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--cream); }
 .btn--light { background: var(--ivory-2); color: var(--ink); border-color: var(--ivory-2); }

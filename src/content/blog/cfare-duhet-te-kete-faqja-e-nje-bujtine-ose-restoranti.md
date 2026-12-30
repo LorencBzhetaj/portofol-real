@@ -5,7 +5,7 @@ description: "Dhomat, menuja, vendndodhja dhe rezervimet: çfarë informacioni d
 excerpt: "Vizitori kërkon të kuptojë çfarë ofron, ku ndodhesh dhe si të rezervojë. Ja si ta organizosh faqen rreth këtyre nevojave."
 category: "Turizëm dhe mikpritje"
 author: "LB STUDIO"
-draft: true
+draft: false
 wordCount: 540
 readingTimeMinutes: 3
 ---

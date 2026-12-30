@@ -27,6 +27,9 @@ export const config = {
 };
 export const production = process.env.PRODUCTION === 'true';
 export const formEndpoint: string | null = import.meta.env.PUBLIC_FORM_ENDPOINT || config.formEndpoint || null;
+/** WhatsApp chat link; `text` pre-fills the message, which the visitor still has to send. */
+export const whatsappUrl = (text?: string): string | null =>
+  config.whatsapp ? `https://wa.me/${config.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}` : null;
 const enPublished: boolean = (config.languagesPublished as string[]).includes('en');
 
 /* ---------- Paths ---------- */
@@ -87,7 +90,10 @@ function buildEnglish(): Content {
   Object.assign(c.home, { path: '/en', title: E.home.title, description: E.home.description, h1: E.home.h1, intro: E.home.intro });
   c.home.featuredImage.alt = E.home.alt;
   c.home.featuredImage.ogAlt = E.home.ogAlt;
-  c.home.heroCtas = [{ label: E.home.heroCtas[0], href: L('/kontakt') }];
+  c.home.heroCtas = [
+    { label: E.home.heroCtas[0], href: L('/kontakt') },
+    { label: E.home.heroCtas[1], href: L('/#projekte') },
+  ];
   c.home.sections.forEach((s: any, i: number) => {
     const t = E.home.sections[i];
     s.heading = t.heading;
@@ -285,9 +291,7 @@ export const galleries: Record<string, GalleryImage[]> = {
     g('/images/gallery/gjecaj-card-guesthouse.jpg', 'Faqja e bujtinës Gjeçaj.', 'The Gjeçaj guesthouse page.'),
     g('/images/gallery/gjecaj-card-restaurant.jpg', 'Faqja e restorantit Gjeçaj.', 'The Gjeçaj restaurant page.'),
   ],
-  'gjecaj-rezervime': [
-    g('/images/projects/gjecaj-rezervime.jpg', 'Formulari publik i rezervimit të tavolinës Gjeçaj.', 'The public Gjeçaj table booking form.'),
-  ],
+  // gjecaj-rezervime has no gallery: its only screenshot is already part of the main composition.
   'baby-gifts-albania': [
     g('/images/gallery/baby-gifts.png', 'Kryefaqja e Baby Gifts Albania me shporta dhuratash.', 'The Baby Gifts Albania homepage with gift baskets.'),
     g('/images/projects/baby-gifts-albania.jpg', 'Pamje e katalogut Baby Gifts Albania.', 'View of the Baby Gifts Albania catalogue.'),
